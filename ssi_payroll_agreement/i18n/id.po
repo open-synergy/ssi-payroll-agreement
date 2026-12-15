@@ -377,6 +377,15 @@ msgid "Font awesome icon e.g. fa-tasks"
 msgstr "Ikon Font Awesome mis. fa-tasks"
 
 #. module: ssi_payroll_agreement
+#: model:ir.model.fields,help:ssi_payroll_agreement.field_payroll_agreement__note
+msgid ""
+"Free-form note attached to the document, used for any additional remarks or "
+"information related to the transaction."
+msgstr ""
+"Catatan bebas yang dilampirkan pada dokumen, digunakan untuk keterangan "
+"tambahan atau informasi terkait transaksi."
+
+#. module: ssi_payroll_agreement
 #: model:ir.model.fields.selection,name:ssi_payroll_agreement.selection__hr_employee__method__agreement
 msgid "From Payroll Agreement"
 msgstr "Dari Perjanjian Penggajian"
@@ -528,7 +537,8 @@ msgstr ""
 "\n"
 "* Data tidak aktif tidak dapat dipilih saat membuat transaksi baru\n"
 "* Transaksi dengan data master tidak aktif masih dapat dilihat\n"
-"* Setel data master menjadi tidak aktif jika data master tidak lagi diperlukan,\n"
+"* Setel data master menjadi tidak aktif jika data master tidak lagi "
+"diperlukan,\n"
 "tetapi data master sudah digunakan pada transaksi"
 
 #. module: ssi_payroll_agreement
@@ -648,6 +658,21 @@ msgstr "Jumlah pesan dengan kesalahan pengiriman"
 #: model:ir.model.fields,help:ssi_payroll_agreement.field_payroll_agreement_type__message_unread_counter
 msgid "Number of unread messages"
 msgstr "Jumlah pesan yang belum dibaca"
+
+#. module: ssi_payroll_agreement
+#: model:ir.model.fields,help:ssi_payroll_agreement.field_payroll_agreement__company_partner_id
+msgid ""
+"Partner (res.partner) linked to the document's company\n"
+"\n"
+"* Automatically follows 'company_id.partner_id'.\n"
+"* Used for reporting/printing documents that require the company-level\n"
+"  partner instead of the responsible user's partner."
+msgstr ""
+"Mitra (res.partner) yang terhubung dengan perusahaan dokumen\n"
+"\n"
+"* Otomatis mengikuti 'company_id.partner_id'.\n"
+"* Digunakan untuk pelaporan/pencetakan dokumen yang memerlukan mitra\n"
+"  tingkat perusahaan, bukan mitra dari pengguna penanggung jawab."
 
 #. module: ssi_payroll_agreement
 #: model:ir.model,name:ssi_payroll_agreement.model_payroll_agreement
@@ -776,7 +801,8 @@ msgid ""
 msgstr ""
 "Kebijakan mulai ulang persetujuan\n"
 "\n"
-"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Mulai Ulang Persetujuan'"
+"* Jika pengguna aktif dapat melihat dan mengeksekusi tombol 'Mulai Ulang "
+"Persetujuan'"
 
 #. module: ssi_payroll_agreement
 #: model:ir.model.fields,help:ssi_payroll_agreement.field_payroll_agreement__restart_ok
@@ -857,16 +883,19 @@ msgid ""
 "* Leave '/' to automatically generate number\n"
 "* Change '/' into any number/identifier to manually assign number.\n"
 "  Manual number assignment can be done in 'Draft' state\n"
-"  Only user with 'Can Manualy Assign Number' policy can manually assign number.\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign "
+"number.\n"
 "* Transaction with number other than '/' can not be deleted."
 msgstr ""
 "Nomor transaksi/dokumen\n"
 "\n"
 "* Pengenal unik transaksi\n"
 "* Biarkan '/' untuk menghasilkan nomor secara otomatis\n"
-"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara manual.\n"
+"* Ubah '/' menjadi nomor/pengenal apa pun untuk menetapkan nomor secara "
+"manual.\n"
 "  Penetapan nomor manual dapat dilakukan pada status 'Draf'\n"
-"  Hanya pengguna dengan kebijakan 'Dapat Menetapkan Nomor Manual' yang dapat menetapkan nomor secara manual.\n"
+"  Hanya pengguna dengan kebijakan 'Dapat Menetapkan Nomor Manual' yang dapat "
+"menetapkan nomor secara manual.\n"
 "* Transaksi dengan nomor selain '/' tidak dapat dihapus."
 
 #. module: ssi_payroll_agreement
@@ -960,3 +989,18 @@ msgstr "Pesan Situs Web"
 #: model:ir.model.fields,help:ssi_payroll_agreement.field_payroll_agreement_type__website_message_ids
 msgid "Website communication history"
 msgstr "Riwayat komunikasi situs web"
+
+#. module: ssi_payroll_agreement
+#: model:ir.model.fields,help:ssi_payroll_agreement.field_payroll_agreement__state
+msgid ""
+"Workflow status of the document\n"
+"\n"
+"* 'draft' is the only base state provided by this mixin.\n"
+"* Other states (e.g. confirmed, done, cancel) are added by derivative mixin\n"
+"  modules (such as confirm/done/cancel mixins) via 'selection_add'."
+msgstr ""
+"Status alur kerja dokumen\n"
+"\n"
+"* 'draft' adalah satu-satunya status dasar yang disediakan mixin ini.\n"
+"* Status lain (mis. confirmed, done, cancel) ditambahkan oleh modul mixin\n"
+"  turunan (seperti mixin confirm/done/cancel) melalui 'selection_add'."
