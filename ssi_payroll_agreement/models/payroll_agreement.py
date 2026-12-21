@@ -163,14 +163,16 @@ class PayrollAgreement(models.Model):
     def _populate_salary_rule_ids(self):
         """Replace ``salary_rule_ids`` with the salary structure's rules.
 
-        Reads the ordered rule list from
-        ``salary_structure_id.get_all_rules()``, sorts it by
-        sequence, and writes the resulting ids to ``salary_rule_ids``.
-        Does nothing when no ``salary_structure_id`` is set.
+        Collects the rules of ``salary_structure_id`` and all of its
+        ancestor structures (same source as ``hr.payslip``), sorts
+        them by sequence, and writes the resulting ids to
+        ``salary_rule_ids``. Does nothing when no
+        ``salary_structure_id`` is set or no rule is found.
         """
         self.ensure_one()
         if self.salary_structure_id:
-            rule_list = self.salary_structure_id.get_all_rules()
+            structures = self.salary_structure_id._get_parent_structure()
+            rule_list = structures.get_all_rules()
             rule_ids = [id for id, sequence in sorted(rule_list, key=lambda x: x[1])]
             if rule_ids:
                 self.write({"salary_rule_ids": [(6, 0, rule_ids)]})
