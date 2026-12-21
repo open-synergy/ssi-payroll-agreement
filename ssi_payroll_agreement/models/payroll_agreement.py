@@ -130,10 +130,15 @@ class PayrollAgreement(models.Model):
 
     @api.model
     def _get_policy_field(self):
+        """Register the workflow policy fields of this model.
+
+        :return: list of policy field names filled by ``_compute_policy``
+        """
         res = super(PayrollAgreement, self)._get_policy_field()
         policy_field = [
             "confirm_ok",
             "approve_ok",
+            "ready_ok",
             "open_ok",
             "done_ok",
             "cancel_ok",

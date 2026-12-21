@@ -185,6 +185,9 @@ scenarios:
           salary_structure_id:
             type: "value"
             operator: "is_truthy"
+          ready_ok:
+            type: "value"
+            expected: false
 
       - step: "Create input line for agreement"
         action: "create"
