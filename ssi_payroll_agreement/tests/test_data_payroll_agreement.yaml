@@ -185,6 +185,9 @@ scenarios:
           salary_structure_id:
             type: "value"
             operator: "is_truthy"
+          ready_ok:
+            type: "value"
+            expected: false
 
       - step: "Create input line for agreement"
         action: "create"
@@ -1430,3 +1433,140 @@ scenarios:
           bypass_policy_check: true
         expect_error:
           type: "ValidationError"
+
+  - name: "Payroll Agreement - Populate includes ancestor structure rules"
+    steps:
+      - step: "Create salary rule category"
+        action: "create"
+        model: "hr.salary_rule_category"
+        save_as: "rule_category"
+        values:
+          name: "PA Parent Rule Category"
+          code: "PAPARCAT"
+
+      - step: "Create grandparent rule"
+        action: "create"
+        model: "hr.salary_rule"
+        save_as: "grandparent_rule"
+        values:
+          name: "PA Grandparent Rule"
+          code: "PAPARGP"
+          category_id: "REC: rule_category.id"
+          sequence: 10
+
+      - step: "Create parent rule"
+        action: "create"
+        model: "hr.salary_rule"
+        save_as: "parent_rule"
+        values:
+          name: "PA Parent Rule"
+          code: "PAPARP"
+          category_id: "REC: rule_category.id"
+          sequence: 20
+
+      - step: "Create child rule"
+        action: "create"
+        model: "hr.salary_rule"
+        save_as: "child_rule"
+        values:
+          name: "PA Child Rule"
+          code: "PAPARC"
+          category_id: "REC: rule_category.id"
+          sequence: 30
+
+      - step: "Create sibling rule"
+        action: "create"
+        model: "hr.salary_rule"
+        save_as: "sibling_rule"
+        values:
+          name: "PA Sibling Rule"
+          code: "PAPARS"
+          category_id: "REC: rule_category.id"
+          sequence: 40
+
+      - step: "Create grandparent structure"
+        action: "create"
+        model: "hr.salary_structure"
+        save_as: "grandparent_structure"
+        values:
+          name: "PA Grandparent Structure"
+          code: "PAPARGPS"
+          rule_ids:
+            - "REC: grandparent_rule.id"
+
+      - step: "Create parent structure"
+        action: "create"
+        model: "hr.salary_structure"
+        save_as: "parent_structure"
+        values:
+          name: "PA Parent Structure"
+          code: "PAPARPS"
+          parent_id: "REC: grandparent_structure.id"
+          rule_ids:
+            - "REC: parent_rule.id"
+
+      - step: "Create child structure"
+        action: "create"
+        model: "hr.salary_structure"
+        save_as: "child_structure"
+        values:
+          name: "PA Child Structure"
+          code: "PAPARCS"
+          parent_id: "REC: parent_structure.id"
+          rule_ids:
+            - "REC: child_rule.id"
+
+      - step: "Create sibling structure outside the parent chain"
+        action: "create"
+        model: "hr.salary_structure"
+        save_as: "sibling_structure"
+        values:
+          name: "PA Sibling Structure"
+          code: "PAPARSS"
+          parent_id: "REC: parent_structure.id"
+          rule_ids:
+            - "REC: sibling_rule.id"
+
+      - step: "Create payroll agreement type"
+        action: "create"
+        model: "payroll_agreement_type"
+        save_as: "agreement_type"
+        values:
+          name: "PA Parent Rule Type"
+          code: "PAPARTYPE"
+
+      - step: "Create employee"
+        action: "create"
+        model: "hr.employee"
+        save_as: "employee"
+        values:
+          name: "PA Parent Rule Employee"
+
+      - step: "Create payroll agreement on the child structure"
+        action: "create"
+        model: "payroll_agreement"
+        save_as: "agreement"
+        as_user: "base.user_admin"
+        values:
+          employee_id: "REC: employee.id"
+          type_id: "REC: agreement_type.id"
+          salary_structure_id: "REC: child_structure.id"
+          date: 2025-01-01
+
+      - step: "Populate salary rules"
+        action: "call"
+        target: "agreement"
+        method: "action_populate_salary_rule_ids"
+        as_user: "base.user_admin"
+
+      - step: "Assert own and ancestor rules only, sibling excluded"
+        action: "assert"
+        target: "agreement"
+        asserts:
+          salary_rule_ids:
+            type: "m2m"
+            check: "exact"
+            expected_records:
+              - "REC: grandparent_rule"
+              - "REC: parent_rule"
+              - "REC: child_rule"
