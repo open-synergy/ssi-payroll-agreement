@@ -1,6 +1,6 @@
 # Create Payroll Agreement
 
-> **Module:** ssi_payroll_agreement_operating_unit
+> **Module:** `ssi_payroll_agreement_operating_unit`
 >
 > **Extends:** ssi_payroll_agreement — model `payroll_agreement`, aksi `01-create`
 
