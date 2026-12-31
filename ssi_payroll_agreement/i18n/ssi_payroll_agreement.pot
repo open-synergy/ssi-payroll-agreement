@@ -14,6 +14,39 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ssi_payroll_agreement
+#: code:addons/ssi_payroll_agreement/models/payroll_agreement.py:0
+#, python-format
+msgid ""
+"\n"
+"                    Context: Check status in progress\n"
+"                    Database ID: %s\n"
+"                    Problem: There can only be one data with status In Progress for employee %s.\n"
+"                    "
+msgstr ""
+
+#. module: ssi_payroll_agreement
+#: code:addons/ssi_payroll_agreement/models/hr_payslip.py:0
+#, python-format
+msgid ""
+"\n"
+"            Context: Payslip\n"
+"            Problem: No active payroll agreement was found for employee %s.\n"
+"            Solution: Please create and start a payroll agreement for this employee.\n"
+"            "
+msgstr ""
+
+#. module: ssi_payroll_agreement
+#: code:addons/ssi_payroll_agreement/models/hr_payslip.py:0
+#, python-format
+msgid ""
+"\n"
+"            Context: Payslip\n"
+"            Problem: No payroll agreement was found for %s on %s.\n"
+"            Solution: Please create and start a payroll agreement for this employee.\n"
+"            "
+msgstr ""
+
+#. module: ssi_payroll_agreement
 #: model:ir.model.fields,field_description:ssi_payroll_agreement.field_payroll_agreement__name
 msgid "# Document"
 msgstr ""
