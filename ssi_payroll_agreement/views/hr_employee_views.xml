@@ -33,8 +33,12 @@
                         attrs="{'invisible':['|',('method','=', False),('method','=','manual')]}"
                     >
                     <field name="payroll_agreement_id" />
-                    <field name="payroll_agreement_ids" colspan="2" nolabel="1" />
                 </group>
+                <field
+                        name="payroll_agreement_ids"
+                        nolabel="1"
+                        attrs="{'invisible':['|',('method','=', False),('method','=','manual')]}"
+                    />
             </xpath>
         </data>
     </field>

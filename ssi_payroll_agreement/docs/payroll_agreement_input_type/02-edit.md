@@ -1,6 +1,6 @@
 # Edit Payroll Agreement Input Type
 
-> **Module:** ssi_payroll_agreement\
+> **Module:** `ssi_payroll_agreement`\
 > **Model:** `payroll_agreement_input_type`\
 > **Menu:** Human Resource > Configuration > Payroll Agreement > Input Types\
 > **Actor:** user in group `Payroll Agreement Input Type` (`payroll_agreement_input_type_configurator_group`)\

@@ -1,6 +1,6 @@
 # Finish Payroll Agreement
 
-> **Module:** ssi_payroll_agreement\
+> **Module:** `ssi_payroll_agreement`\
 > **Model:** `payroll_agreement`\
 > **Menu:** Human Resource > Payroll > Agreements\
 > **Actor:** user in group `User` (`payroll_agreement_user_group`)\

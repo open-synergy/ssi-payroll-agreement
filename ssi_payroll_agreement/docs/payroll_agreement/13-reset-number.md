@@ -1,6 +1,6 @@
 # Reset Document Number — Payroll Agreement
 
-> **Module:** ssi_payroll_agreement\
+> **Module:** `ssi_payroll_agreement`\
 > **Model:** `payroll_agreement`\
 > **Menu:** Human Resource > Payroll > Agreements\
 > **Actor:** user in group `Validator` (`payroll_agreement_validator_group`)\
