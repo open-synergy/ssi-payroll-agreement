@@ -1,6 +1,6 @@
 # Create Signing Request for Payroll Agreement
 
-> **Module:** ssi_payroll_agreement_documenso_signing\
+> **Module:** `ssi_payroll_agreement_documenso_signing`\
 > **Model:** `payroll_agreement`\
 > **Menu:** Human Resource > Payroll > Agreements\
 > **Actor:** user in group `User` (`payroll_agreement_user_group`)\

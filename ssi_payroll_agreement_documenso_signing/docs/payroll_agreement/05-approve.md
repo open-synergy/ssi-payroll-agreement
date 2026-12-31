@@ -1,6 +1,6 @@
 # Approve Payroll Agreement
 
-> **Module:** ssi_payroll_agreement_documenso_signing
+> **Module:** `ssi_payroll_agreement_documenso_signing`
 >
 > **Extends:** ssi_payroll_agreement — model `payroll_agreement`, aksi `05-approve`
 
