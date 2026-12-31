@@ -7,12 +7,49 @@ msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
-"Language-Team: \n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-payroll-"
+"agreement-14/ssi_payroll_agreement/id/>\n"
 "Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: ssi_payroll_agreement
+#: code:addons/ssi_payroll_agreement/models/payroll_agreement.py:0
+#, python-format
+msgid ""
+"\n"
+"                    Context: Check status in progress\n"
+"                    Database ID: %s\n"
+"                    Problem: There can only be one data with status In "
+"Progress for employee %s.\n"
+"                    "
+msgstr ""
+
+#. module: ssi_payroll_agreement
+#: code:addons/ssi_payroll_agreement/models/hr_payslip.py:0
+#, python-format
+msgid ""
+"\n"
+"            Context: Payslip\n"
+"            Problem: No active payroll agreement was found for employee %s.\n"
+"            Solution: Please create and start a payroll agreement for this "
+"employee.\n"
+"            "
+msgstr ""
+
+#. module: ssi_payroll_agreement
+#: code:addons/ssi_payroll_agreement/models/hr_payslip.py:0
+#, python-format
+msgid ""
+"\n"
+"            Context: Payslip\n"
+"            Problem: No payroll agreement was found for %s on %s.\n"
+"            Solution: Please create and start a payroll agreement for this "
+"employee.\n"
+"            "
+msgstr ""
 
 #. module: ssi_payroll_agreement
 #: model:ir.model.fields,field_description:ssi_payroll_agreement.field_payroll_agreement__name
