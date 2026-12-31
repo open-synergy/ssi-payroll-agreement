@@ -1,6 +1,6 @@
 # Create Payroll Agreement Type
 
-> **Module:** ssi_payroll_agreement\
+> **Module:** `ssi_payroll_agreement`\
 > **Model:** `payroll_agreement_type`\
 > **Menu:** Human Resource > Configuration > Payroll Agreement > Types\
 > **Actor:** user in group `Payroll Agreement Type` (`payroll_agreement_type_group`)\

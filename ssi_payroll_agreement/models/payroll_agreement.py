@@ -206,12 +206,17 @@ class PayrollAgreement(models.Model):
             ]
             check_open = self.search_count(criteria)
             if check_open > 0:
-                error_message = """
+                error_message = (
+                    _(
+                        """
                     Context: Check status in progress
                     Database ID: %s
                     Problem: There can only be one data with status In Progress for employee %s.
-                    """ % (
-                    record.id,
-                    record.employee_id.name,
+                    """
+                    )
+                    % (
+                        record.id,
+                        record.employee_id.name,
+                    )
                 )
-                raise ValidationError(_(error_message))
+                raise ValidationError(error_message)

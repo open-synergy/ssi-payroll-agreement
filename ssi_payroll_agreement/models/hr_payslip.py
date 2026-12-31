@@ -119,14 +119,17 @@ class HrPayslip(models.Model):
         result = False
 
         if not self.employee_id.payroll_agreement_id:
-            error_message = """
+            error_message = (
+                _(
+                    """
             Context: Payslip
             Problem: No active payroll agreement was found for employee %s.
             Solution: Please create and start a payroll agreement for this employee.
-            """ % (
-                self.employee_id.name
+            """
+                )
+                % (self.employee_id.name)
             )
-            raise ValidationError(_(error_message))
+            raise ValidationError(error_message)
 
         aggrements = self.employee_id.payroll_agreement_ids.filtered(
             lambda x: x.date <= self.date_start and x.state in ["open", "done"]
@@ -134,15 +137,20 @@ class HrPayslip(models.Model):
         if aggrements:
             result = aggrements[0]
         else:
-            error_message = """
+            error_message = (
+                _(
+                    """
             Context: Payslip
             Problem: No payroll agreement was found for %s on %s.
             Solution: Please create and start a payroll agreement for this employee.
-            """ % (
-                self.employee_id.name,
-                self.date_start,
+            """
+                )
+                % (
+                    self.employee_id.name,
+                    self.date_start,
+                )
             )
-            raise ValidationError(_(error_message))
+            raise ValidationError(error_message)
 
         return result
 

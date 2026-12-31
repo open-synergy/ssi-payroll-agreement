@@ -1,6 +1,6 @@
 # Approve Payroll Agreement
 
-> **Module:** ssi_payroll_agreement\
+> **Module:** `ssi_payroll_agreement`\
 > **Model:** `payroll_agreement`\
 > **Menu:** Human Resource > Payroll > Agreements\
 > **Actor:** user registered as approver on the pending approval level, via the **Standard**

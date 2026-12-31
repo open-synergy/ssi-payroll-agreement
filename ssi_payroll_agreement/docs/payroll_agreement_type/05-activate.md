@@ -1,6 +1,6 @@
 # Activate Payroll Agreement Type
 
-> **Module:** ssi_payroll_agreement\
+> **Module:** `ssi_payroll_agreement`\
 > **Model:** `payroll_agreement_type`\
 > **Menu:** Human Resource > Configuration > Payroll Agreement > Types\
 > **Actor:** user in group `Payroll Agreement Type` (`payroll_agreement_type_group`)\
@@ -19,7 +19,6 @@
 2. Enable the **Archived** filter in the search bar.
 3. Select one or more records to reactivate (check the checkbox).
 4. Click **Action** > **Unarchive**.
-5. Click **OK** to confirm.
 
 ## Post-Condition
 
